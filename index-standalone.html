@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Consulting</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B0D17'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='22' font-weight='700' fill='%23C9A84C'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#0B0D17;color:#F0EFEA;font-family:Roboto,sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#0B0D17}
+::-webkit-scrollbar-thumb{background:#C9A84C}
+
+/* Navbar */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,13,23,.7);backdrop-filter:blur(20px);border-bottom:1px solid #1E2030}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 24px;height:80px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Poppins,sans-serif;font-size:1.25rem;font-weight:700;color:#F0EFEA;text-decoration:none}
+.logo span{color:#C9A84C}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s}
+.nav-links a:hover{color:#C9A84C}
+.btn-rdv{font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;background:#C9A84C;color:#0B0D17;border-radius:4px;text-decoration:none;transition:opacity .3s}
+.btn-rdv:hover{opacity:.9}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,#0B0D17,rgba(11,13,23,.9),rgba(11,13,23,.6))}
+.hero-content{position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:0 24px;width:100%;padding-top:128px;padding-bottom:80px}
+.hero-text{max-width:768px}
+.hero-eyebrow{font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#C9A84C}
+.hero-title{font-family:Poppins,sans-serif;font-size:clamp(2.5rem,8vw,6rem);font-weight:700;line-height:1.05;color:#F0EFEA;margin-top:24px}
+.hero-title span{color:#C9A84C}
+.hero-sub{font-family:Roboto,sans-serif;font-size:1.125rem;color:#94949E;max-width:576px;margin-top:24px;line-height:1.625}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.btn-primary{font-family:Poppins,sans-serif;font-size:.875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:14px 32px;background:#C9A84C;color:#0B0D17;border-radius:4px;text-decoration:none;transition:opacity .3s}
+.btn-primary:hover{opacity:.9}
+.btn-secondary{font-family:Poppins,sans-serif;font-size:.875rem;font-weight:500;color:#94949E;text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .3s}
+.btn-secondary:hover{color:#C9A84C}
+.btn-secondary span{transition:transform .3s;display:inline-block}
+.btn-secondary:hover span{transform:translateX(4px)}
+.hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(30,32,48,.6)}
+.stat-number{font-family:Poppins,sans-serif;font-size:1.875rem;font-weight:700;color:#C9A84C}
+.stat-label{display:block;font-family:Roboto,sans-serif;font-size:.75rem;color:#4A4A54;margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+
+/* Sections generiques */
+section{padding:128px 0;max-width:1280px;margin:0 auto;padding-left:24px;padding-right:24px}
+.section-full{max-width:none;padding-left:0;padding-right:0}
+.eyebrow{font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#C9A84C}
+.section-title{font-family:Poppins,sans-serif;font-size:2.25rem;font-weight:700;color:#F0EFEA;margin-top:16px;line-height:1.25}
+.section-title span{color:#C9A84C}
+@media(min-width:768px){.section-title{font-size:3rem}}
+
+/* Services */
+.services-grid{display:grid;gap:24px;margin-top:64px}
+@media(min-width:768px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+.service-card{border-radius:12px;overflow:hidden;border:1px solid #1E2030;background:#13151F;transition:all .5s}
+.service-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-4px)}
+.service-card img{width:100%;height:192px;object-fit:cover;transition:transform .7s}
+.service-card:hover img{transform:scale(1.05)}
+.service-card-body{padding:24px}
+.service-num{font-family:Poppins,sans-serif;font-size:2.25rem;font-weight:700;color:rgba(201,168,76,.2)}
+.service-title{font-family:Poppins,sans-serif;font-size:1.125rem;font-weight:600;color:#F0EFEA;margin-top:-8px}
+.service-desc{font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;margin-top:12px;line-height:1.625}
+.service-link{font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#C9A84C;text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-top:20px;transition:gap .3s}
+.service-link:hover{gap:12px}
+
+/* Manifeste */
+.manifeste{position:relative;padding:160px 0;overflow:hidden}
+.manifeste-bg{position:absolute;inset:0}
+.manifeste-bg img{width:100%;height:100%;object-fit:cover}
+.manifeste-overlay{position:absolute;inset:0;background:linear-gradient(to right,#13151F,rgba(19,21,31,.95),rgba(19,21,31,.8))}
+.manifeste-content{position:relative;z-index:10;max-width:1024px;margin:0 auto;padding:0 24px;text-align:center}
+.manifeste-quote{font-family:Poppins,sans-serif;font-size:1.875rem;font-weight:300;line-height:1.375;color:#F0EFEA}
+@media(min-width:768px){.manifeste-quote{font-size:3rem}}
+.manifeste-quote span{color:#C9A84C;font-weight:600}
+.manifeste-divider{width:80px;height:2px;background:#C9A84C;margin:56px auto;border-radius:8px}
+.manifeste-piliers{display:flex;flex-wrap:wrap;justify-content:center;gap:48px}
+@media(min-width:768px){.manifeste-piliers{gap:96px}}
+.pilier-num{display:block;font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#4A4A54;margin-bottom:12px}
+.pilier-label{font-family:Poppins,sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C}
+
+/* Cas clients */
+.cas-list{margin-top:64px}
+.cas-item{display:flex;flex-direction:column;gap:24px;padding:32px 0;border-bottom:1px solid #1E2030}
+.cas-item:last-child{border-bottom:none}
+@media(min-width:768px){.cas-item{flex-direction:row;gap:40px}}
+.cas-img{width:100%;height:160px;border-radius:8px;overflow:hidden;flex-shrink:0}
+@media(min-width:768px){.cas-img{width:240px}}
+.cas-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.cas-item:hover .cas-img img{transform:scale(1.05)}
+.cas-secteur{font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:#C9A84C}
+.cas-probleme{font-family:Poppins,sans-serif;font-size:1.5rem;font-weight:600;color:#F0EFEA;margin-top:4px}
+.cas-resultat{font-family:Roboto,sans-serif;font-size:1.125rem;color:#C9A84C;margin-top:8px;font-weight:500}
+.cas-tag{display:inline-block;font-family:Poppins,sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:16px;padding:6px 12px;border:1px solid rgba(201,168,76,.4);color:#C9A84C;border-radius:4px}
+
+/* Equipe */
+.equipe-grid{display:grid;gap:48px;margin-top:80px}
+@media(min-width:768px){.equipe-grid{grid-template-columns:repeat(3,1fr)}}
+.membre{text-align:center}
+.membre-avatar{width:160px;height:160px;margin:0 auto;border-radius:50%;overflow:hidden;border:2px solid rgba(201,168,76,.2);transition:border-color .5s}
+.membre:hover .membre-avatar{border-color:rgba(201,168,76,.6)}
+.membre-avatar img{width:100%;height:100%;object-fit:cover}
+.membre-nom{font-family:Poppins,sans-serif;font-size:1.125rem;font-weight:600;color:#F0EFEA;margin-top:24px}
+.membre-titre{font-family:Roboto,sans-serif;font-size:.875rem;color:#C9A84C;margin-top:4px}
+.membre-bio{font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;margin-top:16px;max-width:320px;margin-left:auto;margin-right:auto;line-height:1.625}
+
+/* Contact */
+.contact{position:relative;padding:128px 0;overflow:hidden}
+.contact-bg{position:absolute;inset:0}
+.contact-bg img{width:100%;height:100%;object-fit:cover}
+.contact-overlay{position:absolute;inset:0;background:linear-gradient(to right,#0B0D17,rgba(11,13,23,.95),rgba(11,13,23,.8))}
+.contact-content{position:relative;z-index:10;max-width:1024px;margin:0 auto;padding:0 24px}
+.contact-title{font-family:Poppins,sans-serif;font-size:clamp(2.5rem,7vw,5rem);font-weight:700;line-height:1.05;color:#F0EFEA;text-align:center}
+.contact-title span{color:#C9A84C}
+.contact-form{max-width:512px;margin:64px auto 0;display:flex;flex-direction:column;gap:24px}
+.contact-form input,.contact-form textarea{width:100%;background:rgba(19,21,31,.5);border:1px solid #1E2030;border-radius:8px;padding:14px 16px;font-family:Roboto,sans-serif;font-size:.875rem;color:#F0EFEA;outline:none;transition:border-color .3s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#C9A84C}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#4A4A54}
+.contact-form textarea{resize:none}
+.btn-submit{width:100%;font-family:Poppins,sans-serif;font-size:.875rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:16px;background:#C9A84C;color:#0B0D17;border:none;border-radius:8px;cursor:pointer;transition:opacity .3s}
+.btn-submit:hover{opacity:.9}
+.contact-infos{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:64px}
+@media(min-width:768px){.contact-infos{gap:48px}}
+.info-label{display:block;color:#4A4A54;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.info-value{color:#94949E}
+
+/* Footer */
+footer{border-top:1px solid #1E2030}
+.footer-inner{max-width:1280px;margin:0 auto;padding:48px 24px}
+.footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:32px}
+.footer-brand{font-family:Poppins,sans-serif;font-size:1.25rem;font-weight:700;color:#F0EFEA;text-decoration:none}
+.footer-brand span{color:#C9A84C}
+.footer-desc{font-family:Roboto,sans-serif;font-size:.875rem;color:#4A4A54;margin-top:8px;max-width:320px}
+.footer-links{display:flex;flex-wrap:wrap;gap:48px}
+.footer-col-title{font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4A4A54}
+.footer-col{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.footer-col a{font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s}
+.footer-col a:hover{color:#C9A84C}
+.footer-col span{font-family:Roboto,sans-serif;font-size:.875rem;color:#4A4A54}
+.footer-bottom{margin-top:48px;padding-top:24px;border-top:1px solid #1E2030;text-align:center}
+.footer-bottom span{font-family:Roboto,sans-serif;font-size:.75rem;color:#4A4A54}
+
+/* Scroll margin for sections */
+.scroll-target{scroll-margin-top:96px}
+
+@media(max-width:767px){
+  .nav-links{display:none}
+  .hero-stats{gap:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo"><span>N</span>exus</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#manifeste">Expertise</a>
+      <a href="#resultats">Résultats</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn-rdv">Prendre RDV</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&q=80" alt="">
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,#0B0D17,rgba(11,13,23,.8),rgba(11,13,23,.3))"></div>
+  </div>
+
+  <!-- Floating decorative elements -->
+  <div style="position:absolute;top:80px;right:15%;width:256px;height:256px;border:1px solid rgba(201,168,76,.2);border-radius:50%;pointer-events:none"></div>
+  <div style="position:absolute;bottom:160px;right:10%;width:128px;height:128px;border:1px solid rgba(201,168,76,.1);border-radius:50%;pointer-events:none"></div>
+  <div style="position:absolute;top:33%;right:25%;width:1px;height:192px;background:linear-gradient(to bottom,rgba(201,168,76,.4),transparent);pointer-events:none"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px">
+        <span style="width:48px;height:1px;background:#C9A84C"></span>
+        <span class="hero-eyebrow">Cabinet de conseil en stratégie</span>
+      </div>
+      <h1 class="hero-title" style="line-height:1.05">
+        <span style="color:#F0EFEA">Transformer la</span><br>
+        <span style="background:linear-gradient(to right,#C9A84C,#fde047);-webkit-background-clip:text;background-clip:text;color:transparent">complexité</span><br>
+        <span style="color:#F0EFEA">en avantage.</span>
+      </h1>
+      <p class="hero-sub">Nexus accompagne les organisations ambitieuses dans leur transformation stratégique et digitale.</p>
+      <div class="hero-ctas">
+        <a href="#services" class="btn-primary" style="border-radius:8px;box-shadow:none">Découvrir nos services</a>
+        <a href="#resultats" class="btn-secondary">
+          <span style="width:32px;height:1px;background:#4A4A54;transition:all .3s;display:inline-block"></span>
+          Voir nos cas clients
+        </a>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:64px">
+        <div style="padding:16px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.03)">
+          <span style="font-family:Poppins,sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C">12+</span>
+          <span style="display:block;font-family:Roboto,sans-serif;font-size:.75rem;color:#4A4A54;margin-top:4px;text-transform:uppercase;letter-spacing:.05em">années</span>
+        </div>
+        <div style="padding:16px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.03)">
+          <span style="font-family:Poppins,sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C">80+</span>
+          <span style="display:block;font-family:Roboto,sans-serif;font-size:.75rem;color:#4A4A54;margin-top:4px;text-transform:uppercase;letter-spacing:.05em">missions</span>
+        </div>
+        <div style="padding:16px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.03)">
+          <span style="font-family:Poppins,sans-serif;font-size:1.5rem;font-weight:700;color:#C9A84C">4+</span>
+          <span style="display:block;font-family:Roboto,sans-serif;font-size:.75rem;color:#4A4A54;margin-top:4px;text-transform:uppercase;letter-spacing:.05em">continents</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="scroll-target" style="padding-top:128px;padding-bottom:128px">
+  <div class="max-w-7xl" style="max-width:1280px;margin:0 auto;padding:0 24px">
+    <div style="max-width:640px">
+      <span class="eyebrow">NOS EXPERTISES</span>
+      <h2 class="section-title">Ce que nous faisons, nous le faisons avec <span>précision</span>.</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" alt="Stratégie">
+        <div class="service-card-body">
+          <div class="service-num">01</div>
+          <div class="service-title">Stratégie & Positionnement</div>
+          <div class="service-desc">Définition de la vision, diagnostic stratégique et feuille de route pour un positionnement compétitif durable.</div>
+          <a href="#contact" class="service-link">En savoir plus →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&q=80" alt="Transformation Digitale">
+        <div class="service-card-body">
+          <div class="service-num">02</div>
+          <div class="service-title">Transformation Digitale</div>
+          <div class="service-desc">Accompagnement dans l'adoption des technologies, modernisation des processus et conduite du changement.</div>
+          <a href="#contact" class="service-link">En savoir plus →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80" alt="Management de transition">
+        <div class="service-card-body">
+          <div class="service-num">03</div>
+          <div class="service-title">Management de transition</div>
+          <div class="service-desc">Intervention de cadres dirigeants pour piloter des projets critiques ou des phases de transformation.</div>
+          <a href="#contact" class="service-link">En savoir plus →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80" alt="Formation">
+        <div class="service-card-body">
+          <div class="service-num">04</div>
+          <div class="service-title">Formation & Développement</div>
+          <div class="service-desc">Programmes sur-mesure pour monter en compétence les équipes sur les enjeux stratégiques et digitaux.</div>
+          <a href="#contact" class="service-link">En savoir plus →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80" alt="Audit">
+        <div class="service-card-body">
+          <div class="service-num">05</div>
+          <div class="service-title">Audit organisationnel</div>
+          <div class="service-desc">Analyse approfondie des processus, de la gouvernance et de l'efficacité opérationnelle.</div>
+          <a href="#contact" class="service-link">En savoir plus →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&q=80" alt="Innovation">
+        <div class="service-card-body">
+          <div class="service-num">06</div>
+          <div class="service-title">Innovation & R&D</div>
+          <div class="service-desc">Veille technologique, design thinking et prototypage de solutions innovantes.</div>
+          <a href="#contact" class="service-link">En savoir plus →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Manifeste -->
+<section id="manifeste" class="manifeste scroll-target section-full">
+  <div class="manifeste-bg">
+    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=80" alt="">
+    <div class="manifeste-overlay"></div>
+  </div>
+  <div class="manifeste-content">
+    <blockquote class="manifeste-quote">« Nous ne vendons pas des slides.<br>Nous construisons des <span>résultats</span>. »</blockquote>
+    <div class="manifeste-divider"></div>
+    <div class="manifeste-piliers">
+      <div><span class="pilier-num">01</span><span class="pilier-label">Rigueur</span></div>
+      <div><span class="pilier-num">02</span><span class="pilier-label">Engagement</span></div>
+      <div><span class="pilier-num">03</span><span class="pilier-label">Impact</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Résultats -->
+<section id="resultats" class="scroll-target" style="padding-top:128px;padding-bottom:128px">
+  <div class="max-w-5xl" style="max-width:1024px;margin:0 auto;padding:0 24px">
+    <div style="max-width:640px">
+      <span class="eyebrow">RÉSULTATS</span>
+      <h2 class="section-title">Des missions. Des <span>preuves</span>.</h2>
+    </div>
+    <div class="cas-list">
+      <div class="cas-item">
+        <div class="cas-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="Retail"></div>
+        <div>
+          <span class="cas-secteur">Retail</span>
+          <div class="cas-probleme">Restructuration du réseau de distribution</div>
+          <div class="cas-resultat">+34% de CA en 18 mois</div>
+          <span class="cas-tag">Distribution</span>
+        </div>
+      </div>
+      <div class="cas-item">
+        <div class="cas-img"><img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=80" alt="Finance"></div>
+        <div>
+          <span class="cas-secteur">Finance</span>
+          <div class="cas-probleme">Refonte du modèle opérationnel</div>
+          <div class="cas-resultat">60 jours de déploiement</div>
+          <span class="cas-tag">Opérations</span>
+        </div>
+      </div>
+      <div class="cas-item">
+        <div class="cas-img"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="Industrie"></div>
+        <div>
+          <span class="cas-secteur">Industrie</span>
+          <div class="cas-probleme">Programme de transformation digitale</div>
+          <div class="cas-resultat">120 collaborateurs formés</div>
+          <span class="cas-tag">Digital</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Équipe -->
+<section id="equipe" class="scroll-target" style="padding-top:128px;padding-bottom:128px">
+  <div class="max-w-7xl" style="max-width:1280px;margin:0 auto;padding:0 24px">
+    <div style="text-align:center;max-width:640px;margin:0 auto">
+      <span class="eyebrow">L'ÉQUIPE</span>
+      <h2 class="section-title">Les <span>architectes</span> de votre transformation.</h2>
+    </div>
+    <div class="equipe-grid">
+      <div class="membre">
+        <div class="membre-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Alexandre Mercier"></div>
+        <div class="membre-nom">Alexandre Mercier</div>
+        <div class="membre-titre">Associé fondateur</div>
+        <div class="membre-bio">Ancien BCG, 20 ans d'expérience en stratégie et transformation.</div>
+      </div>
+      <div class="membre">
+        <div class="membre-avatar"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Sarah Kone"></div>
+        <div class="membre-nom">Sarah Kone</div>
+        <div class="membre-titre">Directrice Conseil</div>
+        <div class="membre-bio">Experte en transformation digitale et management de transition.</div>
+      </div>
+      <div class="membre">
+        <div class="membre-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Jean-Baptiste Diallo"></div>
+        <div class="membre-nom">Jean-Baptiste Diallo</div>
+        <div class="membre-titre">Directeur Innovation</div>
+        <div class="membre-bio">Passionné par les technologies émergentes et l'innovation durable.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact scroll-target section-full">
+  <div class="contact-bg">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80" alt="">
+    <div class="contact-overlay"></div>
+  </div>
+  <div class="contact-content">
+    <h2 class="contact-title">Parlons de<br>votre <span>prochain cap</span>.</h2>
+    <form class="contact-form" onsubmit="event.preventDefault()">
+      <input type="text" placeholder="Nom complet">
+      <input type="email" placeholder="Adresse email">
+      <textarea rows="4" placeholder="Votre message"></textarea>
+      <button type="submit" class="btn-submit">Envoyer le message</button>
+    </form>
+    <div class="contact-infos">
+      <div><span class="info-label">Email</span><span class="info-value">contact@nexus-consulting.com</span></div>
+      <div><span class="info-label">Réseaux</span><span class="info-value">LinkedIn</span></div>
+      <div><span class="info-label">Bureaux</span><span class="info-value">Paris · Abidjan · Douala</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="position:relative;border-top:1px solid #1E2030;background:#13151F">
+  <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.3),transparent)"></div>
+  <div style="max-width:1280px;margin:0 auto;padding:80px 24px 40px">
+    <div class="footer-grid">
+        <!-- Brand -->
+        <div>
+          <a href="#" class="footer-brand" style="font-size:1.5rem"><span>N</span>exus</a>
+          <p style="font-family:Roboto,sans-serif;color:#94949E;font-size:.875rem;margin-top:16px;line-height:1.625">
+            Cabinet de conseil en stratégie, transformation digitale et innovation. Nous accompagnons les organisations ambitieuses dans leur transformation.
+          </p>
+          <div style="display:flex;gap:16px;margin-top:24px">
+            <a href="#" style="width:40px;height:40px;border-radius:50%;border:1px solid #1E2030;display:flex;align-items:center;justify-content:center;color:#4A4A54;transition:all .3s" aria-label="LinkedIn">
+              <svg style="width:16px;height:16px" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" style="width:40px;height:40px;border-radius:50%;border:1px solid #1E2030;display:flex;align-items:center;justify-content:center;color:#4A4A54;transition:all .3s" aria-label="Twitter">
+              <svg style="width:16px;height:16px" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" style="width:40px;height:40px;border-radius:50%;border:1px solid #1E2030;display:flex;align-items:center;justify-content:center;color:#4A4A54;transition:all .3s" aria-label="Email">
+              <svg style="width:16px;height:16px" fill="currentColor" viewBox="0 0 24 24"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg>
+            </a>
+          </div>
+        </div>
+        <!-- Services -->
+        <div>
+          <div style="font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C">Services</div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
+            <a href="#services" style="font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s">Stratégie & Positionnement</a>
+            <a href="#services" style="font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s">Transformation Digitale</a>
+            <a href="#services" style="font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s">Management de transition</a>
+            <a href="#services" style="font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s">Audit organisationnel</a>
+            <a href="#services" style="font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s">Innovation & R&D</a>
+          </div>
+        </div>
+        <!-- Entreprise -->
+        <div>
+          <div style="font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C">Entreprise</div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
+            <a href="#manifeste" style="font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s">Notre manifeste</a>
+            <a href="#equipe" style="font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s">L'équipe</a>
+            <a href="#resultats" style="font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s">Cas clients</a>
+            <a href="#contact" style="font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E;text-decoration:none;transition:color .3s">Contact</a>
+          </div>
+        </div>
+        <!-- Contact & Newsletter -->
+        <div>
+          <div style="font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px;font-family:Roboto,sans-serif;font-size:.875rem;color:#94949E">
+            <span>contact@nexus-consulting.com</span>
+            <span>+33 1 85 14 23 40</span>
+            <span>Paris · Abidjan · Douala</span>
+          </div>
+          <div style="margin-top:32px">
+            <div style="font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4A4A54">Newsletter</div>
+            <form style="display:flex;gap:8px;margin-top:16px" onsubmit="event.preventDefault()">
+              <input type="email" placeholder="Votre email" style="flex:1;background:#0B0D17;border:1px solid #1E2030;border-radius:4px;padding:10px 12px;font-family:Roboto,sans-serif;font-size:.75rem;color:#F0EFEA;outline:none">
+              <button type="submit" style="padding:10px 16px;background:#C9A84C;color:#0B0D17;font-family:Poppins,sans-serif;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border:none;border-radius:4px;cursor:pointer">OK</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom -->
+    <div style="margin-top:64px;padding-top:32px;border-top:1px solid #1E2030;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px">
+      <span style="font-family:Roboto,sans-serif;font-size:.75rem;color:#4A4A54">© 2025 Nexus Consulting — Tous droits réservés.</span>
+      <div style="display:flex;gap:24px">
+        <span style="font-family:Roboto,sans-serif;font-size:.75rem;color:#4A4A54;cursor:pointer">Mentions légales</span>
+        <span style="font-family:Roboto,sans-serif;font-size:.75rem;color:#4A4A54;cursor:pointer">Politique de confidentialité</span>
+        <span style="font-family:Roboto,sans-serif;font-size:.75rem;color:#4A4A54;cursor:pointer">Cookies</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+.footer-grid{display:grid;grid-template-columns:1fr;gap:48px}
+@media(min-width:768px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.footer-grid{grid-template-columns:repeat(4,1fr)}}
+.footer-grid a:hover{color:#C9A84C!important}
+.footer-grid a[style*="border-radius:50%"]:hover{color:#C9A84C!important;border-color:#C9A84C!important}
+</style>
+
+</body>
+</html>
